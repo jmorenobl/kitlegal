@@ -22,7 +22,7 @@ Una visita sale bien cuando la persona:
 
 1. **Confía en el método**: entiende que nada se afirma sin una cita resuelta contra el BOE (`/como-se-evalua/`).
 2. **Instala kitlegal** (`/instalar/`). La barrera conocida es la terminal.
-3. **Escribe a `info@kitlegal.es`**, sobre todo un despacho, para contar lo que le falta: no hay telemetría, así que es la única forma de saberlo.
+3. **Escribe a `info@kitlegal.es`**, sobre todo un despacho, para contar lo que le falta: el programa no tiene telemetría, así que es la única forma de saberlo.
 
 ## Positioning
 
@@ -39,7 +39,7 @@ Una visita sale bien cuando la persona:
 ## Capabilities and Constraints
 
 - Astro 7, HTML estático, Tailwind 4, Fontsource; desplegado en GitHub Pages. Fuera de `make ci` (`make web`).
-- CSP con `script-src 'none'`: ninguna interacción con JavaScript; lo interactivo va con CSS (radios, `<details>`).
+- CSP con `script-src` limitado al origen de la medición de visitas (ADR 0065): ninguna interacción con JavaScript propio; lo interactivo va con CSS (radios, `<details>`).
 - **Ninguna cita escrita a mano.** Los fragmentos de `src/data/citas.yaml` se comprueban al construir contra los sobres del binario (`make web-citas`); si el BOE trae otra versión del bloque, la construcción falla. Los textos de las páginas nombran citas por su id y nunca copian la norma.
 - Cobertura en positivo: no prometer lo que no está cubierto (p. ej. recurrir multas de tráfico queda fuera) ni dar a entender que comprueba jurisprudencia.
 - Lo que el usuario debe percibir como «actuar en su municipio» queda implícito, nunca como mensaje explícito.
@@ -57,12 +57,12 @@ Una visita sale bien cuando la persona:
 - Citas reales verificadas en `src/data/citas.yaml`; consultas en `src/data/consultas.ts`; textos de las portadas en `src/data/audiencias.ts`.
 - Fotografías en `src/assets/ilustraciones/`.
 - Método de evaluación público en `/como-se-evalua/`.
-- **No hay** testimonios, clientes, casos de éxito ni cifras de uso (no se recogen datos de uso). No se inventan.
+- **No hay** testimonios, clientes, casos de éxito ni cifras de uso del programa (no envía datos de uso). No se inventan.
 
 ## Product Principles
 
 1. **Nada sin cita.** Lo que la web afirma sobre la ley se puede comprobar, y se comprueba al construir.
 2. **Honestidad sobre los límites.** Decir qué no hace y por qué pesa tanto como decir qué hace.
 3. **El profesional decide.** El diseño sirve primero a quien firma y responde de lo que presenta.
-4. **Local y sin rastreo.** La web no rastrea a nadie ni carga nada de terceros. La conversación con el usuario es el correo, y la única excepción es la encuesta anónima de `/plan/`, que solo se envía a un formulario de Google cuando la persona pulsa «Enviar» (ADR 0034, enmienda del 2026-11-21).
+4. **El programa, local y sin telemetría; la web, medida con honestidad.** El programa no envía nada. La web cuenta sus visitas con Umami, sin cookies (ADR 0065); si un día mide con cookies, pide antes el consentimiento. No carga nada más de terceros: la conversación con el usuario es el correo, y la encuesta anónima de `/plan/` solo se envía a un formulario de Google cuando la persona pulsa «Enviar» (ADR 0034, enmienda del 2026-11-21).
 5. **Quitar la barrera de instalar** antes que añadir mensajes.

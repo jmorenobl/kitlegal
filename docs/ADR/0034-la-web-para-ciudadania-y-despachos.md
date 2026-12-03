@@ -2,6 +2,8 @@
 
 - **Estado**: aceptada; **enmendada el 2026-11-21**: la página `/plan/` lleva una encuesta anónima que se envía a un
   formulario de Google («Enmienda: la encuesta del plan»). Sigue en pie el buzón, y ninguna otra página envía nada.
+  **Sustituida en parte por el ADR 0065** (2026-12-03): la opción 1, «Medir el uso», ya no se descarta para la web,
+  que mide sus visitas; el programa sigue sin enviar nada.
 - **Fecha**: 2026-10-01
 - **Hito**: transversal (tras v0.3.2, antes de H20). Enmienda el ADR 0024 en «Una URL por audiencia» y extiende su
   regla de las citas a lo que la web dice de una norma con otras palabras. No cambia el producto.
