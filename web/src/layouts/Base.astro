@@ -45,19 +45,28 @@ const sitioWeb = {
 };
 
 // Todo lo de la página es del propio sitio: ni scripts, ni estilos en línea, ni
-// fuentes o imágenes de terceros. La única salida es el envío de la encuesta de
-// /plan/ (`formulario`), que admite su origen y no su ruta, porque Google
-// redirige el envío dentro de ese origen y tras una redirección la ruta no se
-// compara (ADR 0034, enmienda del 2026-11-21). GitHub Pages no deja fijar cabeceras, así que
-// la política va en un meta. En desarrollo (`make web-dev`) Astro sirve los
-// estilos en línea y los recarga con scripts y un WebSocket: ahí se admiten,
-// o la página sale sin diseño. Lo que se publica es siempre la política
-// estricta.
+// fuentes o imágenes de terceros. Hay dos salidas: la medición de visitas
+// (`MEDICION`, ADR 0065), que admite su origen para el guion y para el envío, y
+// el envío de la encuesta de /plan/ (`formulario`), que admite su origen y no su
+// ruta, porque Google redirige el envío dentro de ese origen y tras una
+// redirección la ruta no se compara (ADR 0034, enmienda del 2026-11-21). GitHub
+// Pages no deja fijar cabeceras, así que la política va en un meta. En
+// desarrollo (`make web-dev`) Astro sirve los estilos en línea y los recarga con
+// scripts y un WebSocket: ahí se admiten, o la página sale sin diseño, y no se
+// mide nada. Lo que se publica es siempre la política estricta.
+// Umami, sin cookies ni almacenamiento en el navegador: no necesita aviso de
+// consentimiento (ADR 0065). Una herramienta que guarde cookies lo necesitaría.
+const MEDICION = {
+  origen: "https://umami.aibuildr.tech",
+  guion: "https://umami.aibuildr.tech/script.js",
+  sitio: "57163e65-ea49-4758-82d6-04d9fb7b417d",
+};
+
 const politica = [
   "default-src 'self'",
-  import.meta.env.DEV ? "script-src 'self' 'unsafe-inline'" : "script-src 'none'",
+  import.meta.env.DEV ? "script-src 'self' 'unsafe-inline'" : `script-src ${MEDICION.origen}`,
   import.meta.env.DEV ? "style-src 'self' 'unsafe-inline'" : "style-src 'self'",
-  ...(import.meta.env.DEV ? ["connect-src 'self' ws: wss:"] : []),
+  import.meta.env.DEV ? "connect-src 'self' ws: wss:" : `connect-src ${MEDICION.origen}`,
   "img-src 'self' data:",
   "font-src 'self'",
   "base-uri 'self'",
@@ -98,6 +107,7 @@ const politica = [
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify([sitioWeb, ...datos])} />
+    {!import.meta.env.DEV && <script is:inline defer src={MEDICION.guion} data-website-id={MEDICION.sitio} />}
   </head>
   <body class="flex min-h-screen flex-col">
     <a

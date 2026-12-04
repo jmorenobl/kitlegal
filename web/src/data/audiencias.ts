@@ -52,7 +52,7 @@ export interface Audiencia {
   // `consulta` es el slug de la página de consultas.ts que desarrolla la
   // respuesta, si la hay.
   casos: { icono: string; etiqueta: string; pregunta: string; cita: string; consulta?: string }[];
-  // La invitación a escribir al buzón del proyecto: kitlegal no recoge datos de
+  // La invitación a escribir al buzón del proyecto: el programa no envía datos de
   // uso (ADR 0027), así que lo que le falta a una audiencia solo se sabe si lo
   // cuenta.
   contacto?: {
@@ -159,7 +159,7 @@ export const despachos: Audiencia = {
   contacto: {
     titulo: "Cuéntanos qué necesita tu despacho",
     texto:
-      "kitlegal ya sirve para consultar y citar la legislación consolidada del BOE. Estamos trabajando para que sirva al trabajo diario de un despacho y, como no recoge ningún dato de uso, la única forma de saber qué necesitas es que nos lo cuentes.",
+      "kitlegal ya sirve para consultar y citar la legislación consolidada del BOE. Estamos trabajando para que sirva al trabajo diario de un despacho y, como el programa no envía ningún dato de uso, la única forma de saber qué necesitas es que nos lo cuentes.",
     peticiones: [
       "Una consulta que tu asistente no supo responder, o que respondió mal.",
       "Una fuente que echas de menos: jurisprudencia, consultas de la DGT, convenios colectivos, boletines autonómicos.",
